@@ -1,0 +1,50 @@
+<Solution>
+  <Folder Name="/함께 쓰는 것/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="EXAMPLES.md" />
+    <File Path="README.md" />
+    <Project Path="common/Common.csproj" />
+  </Folder>
+  <Folder Name="/1부 기업 AI와 MAF 이해/">
+    <Project Path="ch01-ai-agents/Ch01.AgentLoop.csproj" />
+    <Project Path="ch02-maf-overview/Ch02.FirstLook.csproj" />
+    <Project Path="ch03-architecture/Ch03.Architecture.csproj" />
+  </Folder>
+  <Folder Name="/2부 에이전트 만들기/">
+    <Project Path="ch05-first-agent/Ch05.FirstAgent.csproj" />
+    <Project Path="ch06-models/Ch06.Models.csproj" />
+    <Project Path="ch07-tools/Ch07.Tools.csproj" />
+    <Project Path="ch08-mcp/clients/Ch08.Mcp.csproj" />
+    <Project Path="ch08-mcp/RegulationMcp/Ch08.RegulationMcp.csproj" />
+    <Project Path="ch08-mcp/RegulationHub/Ch08.RegulationHub.csproj" />
+    <Project Path="ch09-case-tools/Ch09.CaseTools.csproj" />
+  </Folder>
+  <Folder Name="/3부 대화·상태·제어/">
+    <Project Path="ch10-sessions/Ch10.Sessions.csproj" />
+    <Project Path="ch11-context/Ch11.Context.csproj" />
+    <Project Path="ch12-middleware/Ch12.Middleware.csproj" />
+    <Project Path="ch13-case-conversation/Ch13.CaseConversation.csproj" />
+  </Folder>
+  <Folder Name="/4부 사내 데이터 연결/">
+    <Project Path="ch14-rag/Ch14.Rag.csproj" />
+    <Project Path="ch15-embeddings/Ch15.Embeddings.csproj" />
+    <Project Path="ch16-db-tools/Ch16.DbTools.csproj" />
+  </Folder>
+  <Folder Name="/5부 다단계 업무 자동화/">
+    <Project Path="ch18-workflows/Ch18.Workflows.csproj" />
+    <Project Path="ch19-agent-workflows/Ch19.AgentWorkflows.csproj" />
+    <Project Path="ch20-human-in-the-loop/Ch20.HumanInLoop.csproj" />
+    <Project Path="ch21-harness/Ch21.Harness.csproj" />
+  </Folder>
+  <Folder Name="/6부 운영·보안·평가/">
+    <Project Path="ch22-hosting/clients/Ch22.Clients.csproj" />
+    <Project Path="ch22-hosting/functions/Ch22.Functions.csproj" />
+    <Project Path="ch22-hosting/web-api/Ch22.WebApi.csproj" />
+    <Project Path="ch23-security/console/Ch23.Security.csproj" />
+    <Project Path="ch23-security/web-auth/Ch23.WebAuth.csproj" />
+    <Project Path="ch24-observability/console/Ch24.Observability.csproj" />
+    <Project Path="ch24-observability/AgentLab/Ch24.AgentLab.csproj" />
+    <Project Path="ch25-evaluation/Ch25.Evaluation.csproj" />
+  </Folder>
+</Solution>

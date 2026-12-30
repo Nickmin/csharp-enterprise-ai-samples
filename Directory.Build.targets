@@ -1,0 +1,7 @@
+<Project>
+  <!-- 예제가 읽는 파일(프롬프트·예시 자료·스킬·설정)을 실행 폴더로 함께 복사한다 -->
+  <ItemGroup>
+    <None Update="Prompts\**;data\**;skills\**;workflows\**;appsettings*.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="Prompts\**;data\**;skills\**;workflows\**;appsettings*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

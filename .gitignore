@@ -1,0 +1,35 @@
+# 빌드 결과
+bin/
+obj/
+out/
+artifacts/
+*.binlog
+
+# 개발 도구
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# 비밀값과 내 PC 전용 설정 — 저장소에 절대 올리지 않는다
+appsettings.Local.json
+appsettings.*.Local.json
+local.settings.json
+secrets.json
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+*.publishsettings
+web.config.local
+
+# 실행하면서 생기는 파일
+session.json
+*.db
+work/
+checkpoints/
+agent-files/
+*.log
+*.zip

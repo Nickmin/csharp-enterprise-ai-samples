@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BookSamples.Ch11</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 10장에서 만든 대화 기록 공급자를 함께 쓴다 -->
+    <Compile Include="..\ch10-sessions\SqlChatHistoryProvider.cs" Link="Ch10\SqlChatHistoryProvider.cs" />
+    <ProjectReference Include="..\common\Common.csproj" />
+    <PackageReference Include="CommunityToolkit.VectorData.InMemory" />
+    <PackageReference Include="Dapper" />
+    <PackageReference Include="Microsoft.Agents.AI" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="OllamaSharp" />
+  </ItemGroup>
+</Project>

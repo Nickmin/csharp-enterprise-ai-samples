@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BookSamples.Ch12</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 1장의 규칙 함수(CardRules)를 예제 12-8에서 도구로 쓴다 -->
+    <Compile Include="..\ch01-ai-agents\Ex01_02_CardRules.cs" Link="Ch01\CardRules.cs" />
+    <ProjectReference Include="..\common\Common.csproj" />
+    <PackageReference Include="Microsoft.Agents.AI" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" />
+  </ItemGroup>
+</Project>

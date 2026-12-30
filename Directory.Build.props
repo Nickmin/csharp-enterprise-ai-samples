@@ -1,0 +1,12 @@
+<Project>
+  <!-- 모든 예제 프로젝트에 함께 적용되는 설정 -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>ko</SatelliteResourceLanguages>
+    <!-- 모든 예제가 같은 user-secrets 보관함을 쓴다(비밀값은 저장소 밖, 내 PC에만 저장된다) -->
+    <UserSecretsId>csharp-enterprise-ai-samples</UserSecretsId>
+  </PropertyGroup>
+</Project>

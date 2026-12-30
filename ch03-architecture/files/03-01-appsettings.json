@@ -1,0 +1,16 @@
+{
+  "AI": {
+    "Internal": {
+      "Endpoint": "http://localhost:11434",
+      "ChatModel": "qwen2.5:7b",
+      "EmbeddingModel": "bge-m3"
+    },
+    "External": {
+      "Endpoint": "",
+      "Model": ""
+    }
+  },
+  "Knowledge": { "ChunkSize": 1200, "ChunkOverlap": 200 },
+  "Biz": { "CommandTimeoutSeconds": 60, "ReadOnly": true },
+  "Audit": { "Enabled": true }
+}

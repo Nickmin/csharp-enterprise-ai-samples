@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BookSamples.Ch24</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 23장에서 만든 전송 관문을 함께 쓴다 -->
+    <Compile Include="..\..\ch23-security\console\Ex23_04_EgressGate.cs" Link="Ch23\EgressGate.cs" />
+    <ProjectReference Include="..\..\common\Common.csproj" />
+    <PackageReference Include="Microsoft.Agents.AI" />
+    <PackageReference Include="Microsoft.Agents.AI.Workflows" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" />
+    <PackageReference Include="OpenTelemetry" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
+  </ItemGroup>
+</Project>

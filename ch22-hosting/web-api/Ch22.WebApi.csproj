@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>BookSamples.Ch22</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 5장에서 만든 지침 파일을 함께 쓴다 -->
+    <None Include="..\..\ch05-first-agent\Prompts\finance-helper.md" Link="Prompts\finance-helper.md" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="..\..\common\Common.csproj" />
+    <PackageReference Include="Microsoft.Agents.AI" />
+    <PackageReference Include="Microsoft.Agents.AI.Hosting.AGUI.AspNetCore" />
+    <PackageReference Include="OllamaSharp" />
+  </ItemGroup>
+</Project>

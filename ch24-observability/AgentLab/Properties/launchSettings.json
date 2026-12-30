@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "AgentLab": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5043",
+      "launchBrowser": true,
+      "launchUrl": "devui",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    }
+  }
+}

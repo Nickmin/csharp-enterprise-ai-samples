@@ -1,0 +1,9 @@
+{
+  "name": "search_regulation",
+  "description": "기관 재무 규정에서 질문과 관련된 조항을 찾는다",
+  "inputSchema": {
+    "type": "object",
+    "properties": { "query": { "type": "string", "description": "찾을 내용" } },
+    "required": ["query"]
+  }
+}

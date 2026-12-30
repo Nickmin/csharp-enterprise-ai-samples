@@ -1,0 +1,72 @@
+# 저장소에 올릴 때마다 전체를 빌드하고, AI 서버 없이 되는 예제를 돌려 본다
+name: 빌드와 실행 확인
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: 전체 빌드
+        run: dotnet build CSharpEnterpriseAIBook.slnx -c Release
+
+      - name: AI 서버 없이 되는 예제 실행
+        run: |
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          # 폴더, 예제 번호, 콘솔에 넣어 줄 글(없으면 빈칸)
+          $examples = @(
+            @('ch01-ai-agents', '1-1'), @('ch01-ai-agents', '1-2'),
+            @('ch02-maf-overview', '2-2'), @('ch03-architecture', '3-3'), @('ch05-first-agent', '5-3'),
+            @('ch08-mcp/RegulationHub', '8-10'),
+            @('ch12-middleware', '12-4'), @('ch12-middleware', '12-5'),
+            @('ch13-case-conversation', '13-1'), @('ch13-case-conversation', '13-2'),
+            @('ch15-embeddings', '15-4'), @('ch15-embeddings', '15-5'), @('ch15-embeddings', '15-6'),
+            @('ch16-db-tools', '16-1'), @('ch16-db-tools', '16-2'), @('ch16-db-tools', '16-3'), @('ch16-db-tools', '16-5'),
+            @('ch18-workflows', '18-2'), @('ch18-workflows', '18-4'), @('ch18-workflows', '18-7'),
+            @('ch18-workflows', '18-8'), @('ch18-workflows', '18-9'), @('ch18-workflows', '18-11', '1250000'),
+            @('ch20-human-in-the-loop', '20-2', 'y'), @('ch20-human-in-the-loop', '20-3'), @('ch20-human-in-the-loop', '20-4', 'y'),
+            @('ch20-human-in-the-loop', '20-5'), @('ch20-human-in-the-loop', '20-6'),
+            @('ch23-security/console', '23-3'), @('ch23-security/console', '23-4'),
+            @('ch24-observability/console', '24-4'), @('ch24-observability/console', '24-6'), @('ch24-observability/console', '24-7'),
+            @('ch25-evaluation', '25-3')
+          )
+          $failed = @()
+          foreach ($e in $examples) {
+            $answer = if ($e.Count -gt 2) { $e[2] } else { '' }
+            $output = $answer | dotnet run --project $e[0] -c Release --no-build -- $e[1] 2>&1 | Out-String
+            Write-Host $output
+            if ($LASTEXITCODE -ne 0 -or $output -match '\[오류\]|워크플로 오류|Unhandled exception') { $failed += $e[1] }
+          }
+          if ($failed) { throw "끝까지 돌지 못한 예제: $($failed -join ', ')" }
+
+      - name: 명령 모음의 문법 확인
+        run: |
+          foreach ($file in Get-ChildItem -Recurse -Filter *.ps1) {
+            $errors = $null
+            [void][Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$null, [ref]$errors)
+            if ($errors) { throw "$($file.Name): $($errors[0].Message)" }
+            Write-Host "$($file.Name) 문법 이상 없음"
+          }
